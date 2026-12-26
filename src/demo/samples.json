@@ -1,0 +1,422 @@
+[
+  {
+    "id": "led",
+    "title": "An LED and its resistor",
+    "blurb": "The resistor limits the current to what the LED can take. Tap it and try a smaller value.",
+    "file": "samples/led.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "blue ballpoint",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 354.5,
+          "y": 542.8
+        },
+        "b": {
+          "x": 358.5,
+          "y": 679.8
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 4.5
+        }
+      },
+      {
+        "kind": "resistor",
+        "a": {
+          "x": 891.6,
+          "y": 317.9
+        },
+        "b": {
+          "x": 722.3,
+          "y": 323.1
+        },
+        "settings": {
+          "kind": "resistor",
+          "resistance": 150
+        }
+      },
+      {
+        "kind": "led",
+        "a": {
+          "x": 1238.5,
+          "y": 472.5
+        },
+        "b": {
+          "x": 1242.6,
+          "y": 614.7
+        },
+        "settings": {
+          "kind": "led",
+          "colour": "red"
+        }
+      }
+    ]
+  },
+  {
+    "id": "parallel",
+    "title": "Two lamps and a switch",
+    "blurb": "The switch is open. Tap it to close the circuit and light both lamps.",
+    "file": "samples/parallel.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "black pen",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 349.4,
+          "y": 582
+        },
+        "b": {
+          "x": 345.1,
+          "y": 687.6
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 3
+        }
+      },
+      {
+        "kind": "switch",
+        "a": {
+          "x": 502.9,
+          "y": 310.7
+        },
+        "b": {
+          "x": 654.1,
+          "y": 315.9
+        },
+        "settings": {
+          "kind": "switch",
+          "closed": false
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 813.6,
+          "y": 662.4
+        },
+        "b": {
+          "x": 818.3,
+          "y": 544.2
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 1242.2,
+          "y": 641.9
+        },
+        "b": {
+          "x": 1248.1,
+          "y": 491
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      }
+    ]
+  },
+  {
+    "id": "short",
+    "title": "A short circuit",
+    "blurb": "The middle wire gives the current a path with no resistance, so the lamp stays dark and the cell overheats.",
+    "file": "samples/short.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "red pen",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 321.9,
+          "y": 457.1
+        },
+        "b": {
+          "x": 319.2,
+          "y": 613.4
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 1.5
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 1304.5,
+          "y": 573.7
+        },
+        "b": {
+          "x": 1302.4,
+          "y": 702.7
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      }
+    ]
+  },
+  {
+    "id": "timer",
+    "title": "A capacitor keeps the light on",
+    "blurb": "Open the switch: the capacitor goes on feeding the LED, which fades over about two seconds.",
+    "file": "samples/timer.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "blue ballpoint",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 279.2,
+          "y": 548.6
+        },
+        "b": {
+          "x": 285.9,
+          "y": 703
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 4.5
+        }
+      },
+      {
+        "kind": "switch",
+        "a": {
+          "x": 364.9,
+          "y": 322
+        },
+        "b": {
+          "x": 519.3,
+          "y": 313.5
+        },
+        "settings": {
+          "kind": "switch",
+          "closed": true
+        }
+      },
+      {
+        "kind": "resistor",
+        "a": {
+          "x": 617.6,
+          "y": 308.1
+        },
+        "b": {
+          "x": 777.5,
+          "y": 299.3
+        },
+        "settings": {
+          "kind": "resistor",
+          "resistance": 47
+        }
+      },
+      {
+        "kind": "capacitor",
+        "a": {
+          "x": 844.6,
+          "y": 670.1
+        },
+        "b": {
+          "x": 840.5,
+          "y": 578.4
+        },
+        "settings": {
+          "kind": "capacitor",
+          "capacitance": 0.0047
+        }
+      },
+      {
+        "kind": "resistor",
+        "a": {
+          "x": 1301.5,
+          "y": 405.6
+        },
+        "b": {
+          "x": 1308.2,
+          "y": 552
+        },
+        "settings": {
+          "kind": "resistor",
+          "resistance": 220
+        }
+      },
+      {
+        "kind": "led",
+        "a": {
+          "x": 1312.5,
+          "y": 646.1
+        },
+        "b": {
+          "x": 1318.4,
+          "y": 774.9
+        },
+        "settings": {
+          "kind": "led",
+          "colour": "green"
+        }
+      }
+    ]
+  },
+  {
+    "id": "series",
+    "title": "Three lamps in a row",
+    "blurb": "In series the lamps share the battery’s voltage and each glows dimly. Change the battery to 9 V.",
+    "file": "samples/series.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "pencil",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 278.7,
+          "y": 478.7
+        },
+        "b": {
+          "x": 272.2,
+          "y": 606.3
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 3
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 618.5,
+          "y": 294
+        },
+        "b": {
+          "x": 485,
+          "y": 287.5
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 1005.3,
+          "y": 313
+        },
+        "b": {
+          "x": 813.4,
+          "y": 303.6
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      },
+      {
+        "kind": "lamp",
+        "a": {
+          "x": 1334.7,
+          "y": 766.1
+        },
+        "b": {
+          "x": 1343.2,
+          "y": 599.9
+        },
+        "settings": {
+          "kind": "lamp"
+        }
+      }
+    ]
+  },
+  {
+    "id": "polarity",
+    "title": "Which LED lights?",
+    "blurb": "Current only passes an LED one way. The right-hand LED is drawn backwards; tap it and flip it.",
+    "file": "samples/polarity.jpg",
+    "width": 1600,
+    "height": 1200,
+    "ink": "black pen",
+    "symbols": [
+      {
+        "kind": "cell",
+        "a": {
+          "x": 299.2,
+          "y": 503.8
+        },
+        "b": {
+          "x": 293.5,
+          "y": 678.5
+        },
+        "settings": {
+          "kind": "cell",
+          "emf": 4.5
+        }
+      },
+      {
+        "kind": "resistor",
+        "a": {
+          "x": 838.1,
+          "y": 556.2
+        },
+        "b": {
+          "x": 843.3,
+          "y": 382.7
+        },
+        "settings": {
+          "kind": "resistor",
+          "resistance": 150
+        }
+      },
+      {
+        "kind": "led",
+        "a": {
+          "x": 835.1,
+          "y": 656.3
+        },
+        "b": {
+          "x": 830.7,
+          "y": 800.6
+        },
+        "settings": {
+          "kind": "led",
+          "colour": "yellow"
+        }
+      },
+      {
+        "kind": "resistor",
+        "a": {
+          "x": 1320.7,
+          "y": 548.8
+        },
+        "b": {
+          "x": 1325.1,
+          "y": 388.2
+        },
+        "settings": {
+          "kind": "resistor",
+          "resistance": 150
+        }
+      },
+      {
+        "kind": "led",
+        "a": {
+          "x": 1313.8,
+          "y": 798.6
+        },
+        "b": {
+          "x": 1318.1,
+          "y": 640.4
+        },
+        "settings": {
+          "kind": "led",
+          "colour": "green"
+        }
+      }
+    ]
+  }
+]
