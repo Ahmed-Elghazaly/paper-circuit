@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Draw a circuit on paper, take a photo, and watch it run: Graphite reads hand-drawn circuit symbols and simulates them with real circuit analysis, all in your browser."
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <!-- Nothing this page loads comes from anywhere but its own origin. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Graphite · draw a circuit, watch it run</title>
+    <meta
+      name="claude:search"
+      content="Graphite reads a photo of a hand-drawn circuit and runs it: batteries, resistors, lamps, LEDs, diodes, switches and capacitors drawn on paper are recognised, solved with real circuit analysis and animated with current flowing through the drawing. Upload a photo, draw on screen or open a sample, then tap parts to change values. A circuit simulator, like a breadboard you sketch."
+    />
+    <meta
+      name="claude:search"
+      content="A web app that reads a photo of a hand-drawn electronic circuit (batteries, resistors, lamps, LEDs, diodes, switches, capacitors and wires) and simulates it with modified nodal analysis, showing voltages, currents, glowing lamps and moving charge, with warnings about short circuits and burnt-out LEDs. Like a circuit simulator crossed with handwriting recognition."
+    />
+    <script type="module" crossorigin src="./assets/index-BlNR3q5W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CRdkuzKv.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="3" width="34" height="34" rx="8" fill="#2b2f36" />
+          <path
+            d="M9 20 H15 M15 12 V28 M20 16 V24 M20 20 H31"
+            stroke="#f4f1e8"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <circle cx="27" cy="20" r="2.6" fill="#facc15" />
+        </svg>
+        <div>
+          <h1>Graphite</h1>
+          <p class="tagline">Draw a circuit on paper. Watch it run.</p>
+        </div>
+      </div>
+      <button id="home" class="btn ghost" type="button" hidden>New circuit</button>
+    </header>
+
+    <main id="main">
+      <section id="start" class="start" aria-labelledby="start-title">
+        <div class="hero">
+          <div class="hero-text">
+            <h2 id="start-title">Sketch it, snap it, see the current flow.</h2>
+            <p>
+              Draw a circuit with batteries, resistors, lamps, LEDs, switches and wires. Graphite reads the symbols from
+              your photo, works out every voltage and current with real circuit analysis, and shows the charge moving.
+            </p>
+            <div class="actions">
+              <label class="btn primary file">
+                <input id="photo-input" type="file" accept="image/*" />
+                Take or choose a photo
+              </label>
+              <button id="open-pad" class="btn" type="button">Draw on screen</button>
+            </div>
+            <p class="privacy">Your photo never leaves this device: recognition and simulation both run in the page.</p>
+            <p id="start-error" class="error" role="alert" hidden></p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <img src="./samples/timer.jpg" alt="" width="400" height="300" />
+          </div>
+        </div>
+
+        <h2 class="section-title">Try a sample</h2>
+        <p class="section-note">
+          Photos of hand-drawn circuits, drawn and photographed by Graphite's own test generator.
+        </p>
+        <div id="samples" class="samples"></div>
+
+        <h2 class="section-title">How to draw</h2>
+        <div class="guide">
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 24 H52 M52 9 V39 M66 17 V31 M66 24 H116" /></svg>
+            <figcaption><strong>Battery</strong>Long plate is +. Several pairs for more cells.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path d="M4 24 H36 L41 14 L49 34 L57 14 L65 34 L73 14 L79 24 H116" />
+            </svg>
+            <figcaption><strong>Resistor</strong>A zigzag…</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 24 H38 M82 24 H116 M38 15 H82 V33 H38 Z" /></svg>
+            <figcaption><strong>Resistor</strong>…or a box.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path d="M4 24 H46 M74 24 H116 M50 14 L70 34 M50 34 L70 14" />
+              <circle cx="60" cy="24" r="14" />
+            </svg>
+            <figcaption><strong>Lamp</strong>A circle, with or without a cross.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path
+                d="M4 30 H50 M68 30 H116 M50 20 V40 L68 30 Z M68 20 V40 M56 14 L64 4 M64 4 H59 M64 4 V9 M66 16 L74 6 M74 6 H69 M74 6 V11"
+              />
+            </svg>
+            <figcaption><strong>LED</strong>A diode with two arrows.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path d="M4 24 H50 M68 24 H116 M50 14 V34 L68 24 Z M68 14 V34" />
+            </svg>
+            <figcaption><strong>Diode</strong>Current flows towards the bar.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 30 H44 L72 14 M78 30 H116" /></svg>
+            <figcaption><strong>Switch</strong>Draw it open; tap it to close it.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 24 H54 M54 11 V37 M66 11 V37 M66 24 H116" /></svg>
+            <figcaption><strong>Capacitor</strong>Two equal plates.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path d="M4 24 H116 M60 24 V46 M90 4 V44" />
+              <circle cx="60" cy="24" r="4" class="filled" />
+            </svg>
+            <figcaption><strong>Joins</strong>Dot = joined. A plain crossing is not.</figcaption>
+          </figure>
+        </div>
+        <ul class="tips">
+          <li>Use a dark pen or a soft pencil on plain paper, and photograph it square on in good light.</li>
+          <li>Run wires into the middle of each battery plate, and leave a clear gap between the plates.</li>
+          <li>Anything Graphite misreads can be fixed: tap the part and pick what it should be.</li>
+        </ul>
+      </section>
+
+      <section id="pad" class="pad" aria-label="Drawing pad" hidden>
+        <div class="pad-bar">
+          <button id="pad-back" class="btn ghost" type="button">Back</button>
+          <div class="seg" role="group" aria-label="Pen">
+            <button type="button" class="chip" data-pen="0.003" aria-pressed="false">Fine</button>
+            <button type="button" class="chip" data-pen="0.004" aria-pressed="true">Medium</button>
+            <button type="button" class="chip" data-pen="0.006" aria-pressed="false">Bold</button>
+          </div>
+          <button id="pad-undo" class="btn" type="button">Undo</button>
+          <button id="pad-clear" class="btn" type="button">Clear</button>
+          <button id="pad-run" class="btn primary" type="button">Run it</button>
+        </div>
+        <canvas
+          id="pad-canvas"
+          class="pad-canvas"
+          aria-label="Draw a circuit here with your finger, a pen or the mouse"
+        ></canvas>
+        <p class="pad-hint">
+          Draw as you would on paper: symbols joined by lines. The same recogniser reads it as a photo.
+        </p>
+      </section>
+
+      <section id="work" class="work" aria-label="Circuit" hidden>
+        <div class="stage">
+          <canvas id="view" aria-label="Your circuit, running. Tap a part to inspect it."></canvas>
+          <p id="clock" class="clock" hidden></p>
+          <p id="mode-hint" class="mode-hint" aria-live="polite"></p>
+        </div>
+        <aside class="panel">
+          <div id="summary" class="summary"></div>
+          <div class="controls">
+            <button id="play" class="btn" type="button" aria-pressed="false">Pause</button>
+            <label class="select">
+              <span class="visually-hidden">Speed</span>
+              <select id="speed">
+                <option value="1">Real time</option>
+                <option value="0.25">¼ speed</option>
+                <option value="0.05">1⁄20 speed</option>
+              </select>
+            </label>
+            <div class="seg" role="group" aria-label="Tool">
+              <button type="button" class="chip" data-mode="inspect" aria-pressed="true">Inspect</button>
+              <button type="button" class="chip" data-mode="wire" aria-pressed="false">Add wire</button>
+            </div>
+          </div>
+          <div class="toggles">
+            <label><input id="opt-photo" type="checkbox" checked /> Photo</label>
+            <label><input id="opt-labels" type="checkbox" checked /> Labels</label>
+            <label><input id="opt-electrons" type="checkbox" /> Show electrons (− to +)</label>
+          </div>
+          <div class="legend" aria-hidden="true"><span>0 V</span><span class="bar"></span><span>highest</span></div>
+          <div id="warnings" class="warnings" aria-live="polite"></div>
+          <div id="inspector" class="inspector" hidden></div>
+          <h3 class="parts-title">Parts</h3>
+          <ul id="parts" class="parts"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <div id="busy" class="busy" role="status" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="busy-text">Reading your drawing…</p>
+    </div>
+  </body>
+</html>
